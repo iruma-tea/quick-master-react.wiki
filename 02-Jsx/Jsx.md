@@ -35,5 +35,9 @@ root.render(
     </>
 );
 ```
-5. 
+5. 空要素は「～/\>」で終えること
+6. 名前の異なる属性が存在する
+   1. class ⇒ className
+   2. for ⇒ htmlFor
+   3. tabindex ⇒ tabIndex
    
