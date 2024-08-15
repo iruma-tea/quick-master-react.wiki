@@ -43,3 +43,37 @@ root.render(
 7. コメント構文\<!-- ～ --\>は利用できない。
    
 ## 2.2. JSX式にJavaScript式を埋め込む {・・・}
+1. エスケープ処理を解除する
+```
+const str = "こんにちは、世界!<br />さようなら、私";
+root.render(<p dangerouslySetInnerHTML={{ __html: str }}></p>);
+```
+2. 属性値前後のクォートはつけない。
+```
+const url = "https://wings.msn.to/";
+root.render(
+    <a href={url}>サポートサイト</a>
+);
+```
+3. style属性の指定にはオブジェクトを利用する
+オブジェクトリテラルではハイフン形式の名前(background-color)は、camelCase記法(backgroundColor)とする
+```
+const style = {
+    color: 'Red',
+    backgroundColor: 'Yellow'
+};
+```
+4. 属性を纏めて設定する
+オブジェクトリテラルと「...」演算子を利用することで、複数の属性を纏めて設定することが可能
+```
+const attrs = {
+    src: 'https://wings.msn.to/image/wings.jpg',
+    alt: '',
+    title: 'WINGSプロジェクト'
+};
+
+root.render(
+    <img {...attrs} />
+);
+```
+
