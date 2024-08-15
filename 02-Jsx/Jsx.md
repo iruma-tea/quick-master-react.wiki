@@ -40,4 +40,6 @@ root.render(
    1. class ⇒ className
    2. for ⇒ htmlFor
    3. tabindex ⇒ tabIndex
+7. コメント構文\<!-- ～ --\>は利用できない。
    
+## 2.2. JSX式にJavaScript式を埋め込む {・・・}
