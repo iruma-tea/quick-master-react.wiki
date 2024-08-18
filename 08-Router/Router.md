@@ -35,3 +35,36 @@ Routeコンポーネントには以下のような属性を渡せる
 ### 8.1.3. navigate関数
 navigate関数はuseNavigate関数から取得できる。
 
+### 8.1.4. ルートパラメータ
+useParamsは、受け取ったルートパラメータ群を取得するための関数です。
+戻り値からは、オブジェクトにアクセスするのと同じ要領で、「params.名前」または、「params[名前]」でアクセス可能。
+
+```
+import { useParams } from 'react-router-dom';
+
+export default function MyArticle() {
+    const params = useParams();
+    return (
+        <div>
+            No. {params.id}の記事情報です。
+        </div>
+    );
+}
+```
+
+### 8.1.5. クエリ情報
+クエリ情報を取得する場合はuseSearchParams関数を利用する。   
+useSearchParams関数の戻り値は、クエリ情報の集合paramsとクエリ情報を更新するための関数setParamsの配列。   
+変数paramsの実体はURLSearchParamsオブジェクト。よって、個々のクエリ情報にはgetメソッドでアクセスが可能です。   
+```
+import { useSearchParams } from "react-router-dom";
+
+export default function MyAirticle() {
+    const [params, setParams] = useSearchParams();
+    return (
+        <div>
+            No. {params.get('id')}の記事情報です。
+        </div>
+    );
+}
+```
