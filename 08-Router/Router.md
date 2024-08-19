@@ -68,3 +68,108 @@ export default function MyAirticle() {
     );
 }
 ```
+
+### 8.1.6. ルート描画時の例外を捕捉する - errorElement属性
+エラーコンポーネントでは、useRouteError関数を使って、例外情報を取得できる。
+```
+import { useRouteError } from "react-router-dom";
+
+export default function MyError(props) {
+  const error = useRouteError();
+  return <div>{error.message}</div>;
+}
+```
+
+### 8.1.7. コンポーネントで利用するデータを準備する - loader属性
+*ローダー*とはコンポーネントで利用するデータを準備する為の関数。   
+loader属性を指定することで、コンポーネント本体とデータ取得のコードとを明確に分離できるのでコードの見通しを改善できる。　　　
+
+```
+loader属性の指定例
+<Route path="book/:isbn" element={<MyBook />}
+loader={
+    ({ params }) => {
+    return fetch(`./data/${params.isbn}.json`)
+        .then(res => res.json());
+    }
+} />
+```
+ローダーで指定したデータを取得するのはuseLoaderData関数。
+userLoaderData関数の戻り値は、ローダー関数の戻り値。
+```
+import { useLoaderData } from "react-router-dom";
+
+export default function MyBook() {
+  const book = useLoaderData();
+  return (
+    <ul>
+      <li>{book.title}</li>
+      <li>{book.price}</li>
+      <li>{book.publisher}</li>
+    </ul>
+  );
+}
+```
+
+### 8.1.8. ルートで発生したアクションを処理する - action属性
+ルートが何らかの処理(主に更新)を実行した時に、その処理の部分を担うのがアクションです。  
+action属性で関数として表す。
+
+```
+action属性の指定例
+<Route
+    path="post"
+    element={<MyBookPost />}
+    action={async ({ request }) => {
+        const errs = new Map();
+        const form = await request.formData();
+        const title = form.get("title");
+        const price = Number(form.get("price"));
+        if (typeof title !== "string" || title.length > 20) {
+        errs.set("title", "書名は20文字以内で入力してください。");
+        }
+        if (Number.isNaN(price) || price < 0) {
+        errs.set("price", "価格は正数で入力してください。");
+        }
+        if (errs.size > 0) {
+        return errs;
+        }
+
+        console.log(title, price);
+        return redirect("/");
+    }}
+/>
+
+```
+
+```
+import { useActionData, Form } from "react-router-dom";
+
+export default function MyBookPost() {
+  const errs = useActionData();
+  const e_title = errs?.get("title");
+  const e_price = errs?.get("price");
+  return (
+    <Form method="POST">
+      <div>
+        <label>
+          書名：
+          <input name="title" type="text" size="30" />
+          {e_title && <span>{e_title}</span>}
+        </label>
+      </div>
+      <div>
+        <label>
+          価格：
+          <input name="price" type="number" />
+          円　
+          {e_price && <span>{e_price}</span>}
+        </label>
+      </div>
+      <div>
+        <button type="submit">登録</button>
+      </div>
+    </Form>
+  );
+}
+```
