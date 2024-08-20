@@ -46,3 +46,6 @@ useReducer(reducer, state)
 戻り値として、State(変数のstate)とReducerを呼び出すためのdispatch関数(変数: dispatch)を返す。
 dispatch関数は、イベントハンドラーからStateを更新する際に利用する。
 ```
+## 9.3. コンポーネントの複数階層で情報を共有する - useContext関数
+*コンテキスト*は、上位コンポーネントで用意(Provide)された値を、任意の子孫コンポーネントで参照(Consume)できるようにする。   
+グローバルなStateとのようなもの。
